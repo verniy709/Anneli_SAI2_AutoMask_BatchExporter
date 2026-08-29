@@ -1,0 +1,71 @@
+{
+  "sai2_exe": "C:\\[Saier]SAI Ver.2\\sai2.exe",
+  "autohotkey_exe": "C:\\Program Files\\AutoHotkey\\UX\\AutoHotkeyUX.exe",
+  "source_files": {
+    "south": "sources/south.sai2",
+    "north": "sources/north.sai2",
+    "west": "sources/west.sai2",
+    "east": "sources/east.sai2"
+  },
+  "output_root": "output/LBS",
+  "work_dir": "_work",
+  "main_root": "短泡泡袖",
+  "mask_root": "蒙版",
+  "output_prefix": "Anneli_Arm_LBS",
+  "poses": [
+    "ArmStraightA",
+    "ArmStraightB",
+    "ArmStraightC",
+    "ArmStraightD",
+    "ArmStraightE",
+    "ArmStraightF",
+    "ArmHandMidA",
+    "ArmHandMidB",
+    "ArmHandMidC",
+    "ArmHandMidD",
+    "ArmHandMidE",
+    "ArmHandMidF",
+    "ArmHandMidG",
+    "ArmHandLowA",
+    "ArmHandLowB",
+    "ArmHandLowC",
+    "ArmHandLowD",
+    "ArmHandLowE",
+    "ArmHandLowF",
+    "ArmHandLowG",
+    "ArmHandLowH",
+    "ArmHandHighA",
+    "ArmHandHighB",
+    "ArmHandHighC",
+    "ArmHandHighD",
+    "ArmHandHighE",
+    "ArmHandHighF"
+  ],
+  "export": {
+    "hotkey": "^+p",
+    "open_wait_ms": 1200,
+    "dialog_timeout_ms": 10000,
+    "png_option_wait_ms": 700,
+    "file_timeout_ms": 20000
+  },
+  "auto_mask_output_root": "output_auto_mask/LBS",
+  "auto_mask": {
+    "source_folders": [
+      "固定色",
+      "100"
+    ],
+    "background_rgba": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "foreground_rgba": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "unclip_source_folders": true
+  }
+}
