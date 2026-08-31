@@ -318,6 +318,35 @@ def select_poses(cfg: dict, requested: Optional[list[str]]) -> list[str]:
     return requested
 
 
+def select_kinds(cfg: dict, requested: Optional[list[str]] = None) -> list[str]:
+    available = ["main", "mask"]
+
+    if requested:
+        kinds = requested
+    else:
+        kinds = cfg.get("export_kinds", available)
+
+    unknown = [x for x in kinds if x not in available]
+    if unknown:
+        raise ValueError(
+            f"Unknown export kinds: {', '.join(unknown)}. Available: {', '.join(available)}"
+        )
+
+    out = []
+    seen = set()
+    for kind in kinds:
+        if kind not in seen:
+            seen.add(kind)
+            out.append(kind)
+
+    if not out:
+        raise ValueError(
+            "export_kinds is empty. Use ['main'], ['mask'], or ['main', 'mask']."
+        )
+
+    return out
+
+
 def output_path(output_root: Path, prefix: str, direction: str, pose: str, kind: str) -> Path:
     suffix = "m" if kind == "mask" else ""
     return output_root / pose / f"{prefix}_{direction}{suffix}.png"
@@ -374,14 +403,14 @@ def export_one_with_ahk(cfg: dict, temp_sai2: Path, out_png: Path) -> None:
         raise RuntimeError(f"SAI2 export returned success but PNG was not created: {out_png}")
 
 
-def run_batch(cfg: dict, directions: list[str], poses: list[str], do_export: bool, keep_temp: bool) -> None:
+def run_batch(cfg: dict, directions: list[str], poses: list[str], kinds: list[str], do_export: bool, keep_temp: bool) -> None:
     base = cfg["_base_dir"]
     output_root = resolve_path(base, cfg["output_root"])
     prefix = cfg["output_prefix"]
     work_dir = resolve_path(base, cfg.get("work_dir", "_work"))
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    total = len(directions) * len(poses) * 2
+    total = len(directions) * len(poses) * len(kinds)
     done = 0
     exported = 0
     blanks = 0
@@ -395,7 +424,7 @@ def run_batch(cfg: dict, directions: list[str], poses: list[str], do_export: boo
         print(f"\n[{direction}] {source.name} ({doc.width}x{doc.height})")
 
         for pose in poses:
-            for kind in ("main", "mask"):
+            for kind in kinds:
                 done += 1
                 out = output_path(output_root, prefix, direction, pose, kind)
                 variant = doc.make_variant(cfg["main_root"], cfg["mask_root"], pose, cfg.get("poses") or DEFAULT_POSES, kind)
@@ -473,7 +502,8 @@ def main() -> int:
         if args.command == "batch":
             directions = select_directions(cfg, args.directions)
             poses = select_poses(cfg, args.poses)
-            run_batch(cfg, directions, poses, args.export, args.keep_temp)
+            kinds = select_kinds(cfg)
+            run_batch(cfg, directions, poses, kinds, args.export, args.keep_temp)
             return 0
 
     except KeyboardInterrupt:

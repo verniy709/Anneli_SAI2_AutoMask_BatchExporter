@@ -7,11 +7,11 @@
     "west": "sources/west.sai2",
     "east": "sources/east.sai2"
   },
-  "output_root": "output/LBS",
+  "output_root": "output/PS",
   "work_dir": "_work",
   "main_root": "短泡泡袖",
   "mask_root": "蒙版",
-  "output_prefix": "Anneli_Arm_LBS",
+  "output_prefix": "Anneli_Arm_PS",
   "poses": [
     "ArmStraightA",
     "ArmStraightB",
@@ -48,7 +48,7 @@
     "png_option_wait_ms": 700,
     "file_timeout_ms": 20000
   },
-  "auto_mask_output_root": "output_auto_mask/LBS",
+  "auto_mask_output_root": "output_auto_mask/PS",
   "auto_mask": {
     "source_folders": [
       "固定色",
@@ -67,5 +67,9 @@
       255
     ],
     "unclip_source_folders": true
-  }
+  },
+  "export_kinds": [
+    "main",
+    "mask"
+  ]
 }
